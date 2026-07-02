@@ -16,9 +16,11 @@ export default function NovaCode({
 }: NovaCodeProps) {
   const [tokens, setTokens] = useState<Token[]>([]);
   const [semanticTokens, setSemanticTokens] = useState<SemanticToken[]>([]);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
+    let retry: ReturnType<typeof setTimeout>;
 
     async function load() {
       try {
@@ -28,8 +30,17 @@ export default function NovaCode({
 
         setTokens(result.tokens);
         setSemanticTokens(result.semantic);
+        setFallback(false);
       } catch (err) {
+        if (cancelled) return;
+
         console.error(err);
+
+        setTokens([]);
+        setSemanticTokens([]);
+        setFallback(true);
+
+        retry = setTimeout(load, 1000);
       }
     }
 
@@ -37,15 +48,46 @@ export default function NovaCode({
 
     return () => {
       cancelled = true;
+      clearTimeout(retry);
     };
   }, [code]);
-
-
 
   const rendered = useMemo(
     () => renderTokens(tokens, semanticTokens),
     [tokens, semanticTokens],
   );
+
+  if (fallback) {
+    const lines = code.split("\n");
+
+    if (showLineNumbers) {
+      return (
+        <div className={`nova-code-block overflow-hidden ${className}`}>
+          <div className="flex">
+            <div className="select-none py-4 pl-4 pr-3 text-right text-nova-muted-dark text-sm font-mono leading-[1.7] border-r border-nova-border min-w-12">
+              {lines.map((_, i) => (
+                <div key={i}>{i + 1}</div>
+              ))}
+            </div>
+
+            <div className="flex-1 py-4 px-4 overflow-x-auto">
+              <pre className="text-sm font-mono leading-[1.7] whitespace-pre-wrap wrap-break-word">
+                {code}
+              </pre>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <pre
+        className={`text-sm font-mono leading-[1.7] whitespace-pre-wrap wrap-break-word ${className}`}
+      >
+        {code}
+      </pre>
+    );
+  }
 
   if (showLineNumbers) {
     return (
@@ -58,7 +100,7 @@ export default function NovaCode({
           </div>
 
           <div className="flex-1 py-4 px-4 overflow-x-auto">
-            <pre className="text-sm font-mono leading-[1.7]whitespace-pre-wrap wrap-break-words ">
+            <pre className="text-sm font-mono leading-[1.7] whitespace-pre-wrap wrap-break-word">
               {rendered.nodes.map((line, i) => (
                 <div key={i}>{line.length ? line : "\u00A0"}</div>
               ))}
@@ -71,7 +113,7 @@ export default function NovaCode({
 
   return (
     <pre
-      className={`text-sm font-mono leading-[1.7] whitespace-pre-wrap wrap-break-words  ${className}`}
+      className={`text-sm font-mono leading-[1.7] whitespace-pre-wrap wrap-break-word ${className}`}
     >
       {rendered.nodes.map((line, i) => (
         <div key={i}>{line.length ? line : "\u00A0"}</div>
