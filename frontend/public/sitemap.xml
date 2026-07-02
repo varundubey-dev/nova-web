@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+>
+
+  <!-- Main Pages -->
+
+  <url>
+    <loc>https://nova.varundubey.dev/</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/about</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/download</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/examples</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/playground</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/releases</loc>
+  </url>
+
+  <!-- Language -->
+
+  <url>
+    <loc>https://nova.varundubey.dev/language/overview</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/language/features</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/language/syntax</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/language/builtins</loc>
+  </url>
+
+  <url>
+    <loc>https://nova.varundubey.dev/language/stdlib</loc>
+  </url>
+
+  <!-- Documentation -->
+
+  <url>
+    <loc>https://nova.varundubey.dev/docs</loc>
+  </url>
+
+  <url><loc>https://nova.varundubey.dev/docs/introduction</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/installation</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/hello-world</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/quick-start</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/comments</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/output</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/primitive-types</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/variables</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/constants</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/expressions</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/arrays</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/typed-arrays</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/multi-type-arrays</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/nested-arrays</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/array-indexing</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/array-mutation</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/map-schemas</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/creating-instances</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/optional-properties</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/nested-schemas</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/arrays-of-maps</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/property-access</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/property-mutation</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/conditional-statements</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/ternary-operator</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/block-scope</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/variable-shadowing</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/while-loops</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/range-loops</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/array-iteration</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/nested-loops</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/break</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/continue</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/loop-scope</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/loop-variables</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/function-declarations</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/function-calls</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/parameters</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/return-values</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/return-type-enforcement</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/early-returns</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/function-scope</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/recursion</loc></url>
+
+  <url><loc>https://nova.varundubey.dev/docs/imports</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/selective-imports</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/multiline-imports</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/module-paths</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/aliases</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/exports</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/module-resolution</loc></url>
+  <url><loc>https://nova.varundubey.dev/docs/circular-imports</loc></url>
+
+</urlset>

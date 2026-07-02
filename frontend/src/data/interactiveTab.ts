@@ -4,11 +4,12 @@ export const interactiveTabs: InteractiveTab[] = [
   {
     id: "variables",
     label: "Variables",
+    docSlug: "variables",
     description:
       "NOVA uses static typing. Variables are declared with a name, type annotation, and value.",
     code: `// Variable declarations
 name: S = "NOVA" 
-version: N = 1.0 
+version: N = 1.1 
 stable: B = true
 lines: U = 0 // U -> Any
 
@@ -24,6 +25,7 @@ print(lines)`,
   {
     id: "functions",
     label: "Functions",
+    docSlug: "function-declarations",
     description:
       "Functions in NOVA are declared with fn, return type may be defined and can be recursive.",
     code: `fn greet(name: S) {
@@ -46,10 +48,11 @@ print(factorial(5))
 print(add(10, 32))`,
   },
   {
-    id: "collections",
-    label: "Collections",
+    id: "arrays",
+    label: "Arrays",
+    docSlug: "arrays",
     description:
-      "Arrays and maps are built-in collection types with rich standard library support.",
+      "Arrays are built-in collection types with rich standard library support.",
     code: `// Arrays
 nums: [N] = [1, 2, 3, 4, 5]
 words: [S] = ["nova", "lang", "v1"]
@@ -70,6 +73,7 @@ for item in nums {
   {
     id: "maps",
     label: "Maps",
+    docSlug: "map-schemas",
     description:
       "Maps are NOVA's structured data type — similar to structs or records.",
     code: `Point: M = {
@@ -98,6 +102,7 @@ print(alice.active)`,
   {
     id: "loops",
     label: "Loops",
+    docSlug: "while-loops",
     description:
       "NOVA provides while and for loops with clean, readable syntax.",
     code: `// While loop
@@ -123,6 +128,7 @@ for n in 1...10 {
   {
     id: "modules",
     label: "Modules",
+     docSlug: "imports",
     description: "Modules let you organize code cleanly.",
     code: `// greetings.nova
 export greeting: S = "Hello from greetings"
@@ -140,6 +146,7 @@ print(greetings.greeting)`,
   {
     id: "stdlib",
     label: "Standard Library",
+    docSlug: "standard-library",
     description:
       "NOVA ships with a curated standard library covering math, arrays, random, stats, and time.",
     code: `import math

@@ -9,15 +9,23 @@ import CopyButton from "@components/CopyButton";
 export default function InteractiveSection() {
   const [activeTab, setActiveTab] = useState("variables");
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const tabsContainerRef = useRef<HTMLDivElement>(null);
 
   const currentTab =
     interactiveTabs.find((t) => t.id === activeTab) || interactiveTabs[0];
 
   useEffect(() => {
-    tabRefs.current[activeTab]?.scrollIntoView({
+    if (window.innerWidth >= 1024) return;
+
+    const container = tabsContainerRef.current;
+    const button = tabRefs.current[activeTab];
+
+    if (!container || !button) return;
+
+    container.scrollTo({
+      left:
+        button.offsetLeft - container.clientWidth / 2 + button.clientWidth / 2,
       behavior: "smooth",
-      inline: "center",
-      block: "nearest",
     });
   }, [activeTab]);
 
@@ -35,7 +43,10 @@ export default function InteractiveSection() {
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
           <div>
-            <div className="-mx-6 mb-6 overflow-x-auto px-6 scrollbar-none lg:mx-0 lg:overflow-visible lg:px-0">
+            <div
+              ref={tabsContainerRef}
+              className="-mx-6 mb-6 overflow-x-auto px-6 scrollbar-none lg:mx-0 lg:overflow-visible lg:px-0"
+            >
               <div className="flex w-max gap-1.5 lg:w-auto lg:flex-wrap">
                 {interactiveTabs.map((tab) => (
                   <button
@@ -99,7 +110,11 @@ export default function InteractiveSection() {
                 </Link>
 
                 <Link
-                  to="/docs"
+                  to={
+                    currentTab.docSlug === "standard-library"
+                      ? "/language/stdlib"
+                      : `/docs/${currentTab.docSlug}`
+                  }
                   className="nova-btn-secondary w-full justify-center py-2.5 text-sm"
                 >
                   <BookOpen size={14} />

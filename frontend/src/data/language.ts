@@ -2,7 +2,7 @@ export const OVERVIEW_CODE = `// NOVA — overview
 
 // Static types
 name: S = "NOVA"
-version: N = 1.0
+version: N = 1.1
 stable: B = true
 any: U = "Any Type"
 

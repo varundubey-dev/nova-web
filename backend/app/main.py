@@ -9,7 +9,7 @@ from app.routes.run import router as run_router
 app = FastAPI(
     title="NOVA API",
     description="Backend API for the NOVA programming language.",
-    version="1.0.0",
+    version="1.1.0",
 )
 
 app.add_middleware(
@@ -19,6 +19,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/")
+def root():
+    return {
+        "name": "NOVA API",
+        "version": "1.1.0",
+        "docs": "/docs",
+        "health": "/health",
+    }
 
 app.include_router(health_router)
 app.include_router(tokenize_router)

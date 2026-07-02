@@ -17,6 +17,7 @@ export default function Examples() {
   const [selectedId, setSelectedId] = useState(examples[0].id);
   const [copied, setCopied] = useState(false);
   const categoryRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const categoriesContainerRef = useRef<HTMLDivElement>(null);
 
   const filtered = examples.filter(
     (example) => example.category === selectedCategory,
@@ -54,13 +55,19 @@ export default function Examples() {
   }
 
   useEffect(() => {
-    categoryRefs.current[selectedCategory]?.scrollIntoView({
+    if (window.innerWidth >= 1024) return;
+
+    const container = categoriesContainerRef.current;
+    const button = categoryRefs.current[selectedCategory];
+
+    if (!container || !button) return;
+
+    container.scrollTo({
+      left:
+        button.offsetLeft - container.clientWidth / 2 + button.clientWidth / 2,
       behavior: "smooth",
-      inline: "center",
-      block: "nearest",
     });
   }, [selectedCategory]);
-
   return (
     <>
       <title>Examples • NOVA</title>
@@ -75,7 +82,10 @@ export default function Examples() {
             </p>
           </div>
 
-          <div className="-mx-4 mb-8 overflow-x-auto px-4 sm:mx-0 sm:px-0 scrollbar-none">
+          <div
+            ref={categoriesContainerRef}
+            className="-mx-4 mb-8 overflow-x-auto px-4 sm:mx-0 sm:px-0 scrollbar-none"
+          >
             <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
               {CATEGORIES.map((category) => (
                 <button

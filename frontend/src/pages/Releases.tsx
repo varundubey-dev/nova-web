@@ -6,7 +6,7 @@ import { METADATA } from "@data/metadata";
 import { releases, TYPE_COLORS, TAG_COLORS } from "@data/releases";
 
 export default function Releases() {
-  const [expandedVersions, setExpandedVersions] = useState<string[]>(["1.0.0"]);
+  const [expandedVersions, setExpandedVersions] = useState<string[]>(["1.1.0"]);
 
   const toggleVersion = (version: string) => {
     setExpandedVersions((prev) =>

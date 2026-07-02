@@ -15,6 +15,40 @@ export const TAG_COLORS = {
 
 export const releases: Release[] = [
   {
+    version: "1.1.0",
+    date: "2026-07-02",
+    tag: "minor",
+    summary:
+      "First Long-Term Support (LTS) release of NOVA, introducing semantic token generation, a tolerant lexer for editor tooling, string concatenation, and improved API input handling while providing a stable foundation for long-term development.",
+    changes: [
+      {
+        type: "added",
+        items: [
+          "Long-Term Support (LTS) release",
+          "Semantic token generation for editor integrations",
+          "Semantic syntax highlighting support",
+          "Tolerant lexer mode for live syntax highlighting",
+          "String concatenation using the + operator",
+        ],
+      },
+      {
+        type: "fixed",
+        items: [
+          "Input provider now correctly resolves through the configured API provider instead of defaulting to Python standard input",
+          "Improved editor tooling by allowing token generation even when lexical errors are present",
+        ],
+      },
+      {
+        type: "changed",
+        items: [
+          "Lexer now supports semantic token generation alongside lexical tokenization",
+          "Tokenization continues after lexical errors in tolerant mode instead of terminating immediately",
+          "NOVA v1.1 designated as the first Long-Term Support (LTS) release",
+        ],
+      },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-06-26",
     tag: "major",

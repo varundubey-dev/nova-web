@@ -42,7 +42,7 @@ const quickStartPage: DocPage = {
 
       code: `name: S = "Nova"
 
-version: N = 1.0
+version: N = 1.1
 
 isStable: B = true
 

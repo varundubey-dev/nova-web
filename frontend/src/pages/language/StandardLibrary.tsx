@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Play } from "lucide-react";
 
 import { stdlibModules } from "@data/stdLibModules";
@@ -8,20 +8,41 @@ import NovaCode from "@components/NovaCode";
 import CopyButton from "@components/CopyButton";
 
 export default function StandardLibrary() {
-  const [activeModule, setActiveModule] = useState(stdlibModules[0].name);
+  const location = useLocation();
+  const defaultModule = location.hash.replace("#", "") || stdlibModules[0].name;
+  const [activeModule, setActiveModule] = useState(defaultModule);
+  const navigate = useNavigate();
 
   const moduleRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const modulesContainerRef = useRef<HTMLDivElement>(null);
 
   const mod =
     stdlibModules.find((m) => m.name === activeModule) || stdlibModules[0];
 
   useEffect(() => {
-    moduleRefs.current[activeModule]?.scrollIntoView({
+    if (window.innerWidth >= 1024) return;
+
+    const container = modulesContainerRef.current;
+    const button = moduleRefs.current[activeModule];
+
+    if (!container || !button) return;
+
+    container.scrollTo({
+      left:
+        button.offsetLeft - container.clientWidth / 2 + button.clientWidth / 2,
       behavior: "smooth",
-      inline: "center",
-      block: "nearest",
     });
   }, [activeModule]);
+
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const module = location.hash.replace("#", "") || stdlibModules[0].name;
+
+    if (stdlibModules.some((m) => m.name === module)) {
+      setActiveModule(module);
+    }
+  }, [location.hash]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const exampleCode = `import ${mod.name}
 
@@ -55,7 +76,10 @@ ${mod.functions
 
           {/* Module Tabs */}
 
-          <div className="-mx-4 mb-8 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:px-0">
+          <div
+            ref={modulesContainerRef}
+            className="-mx-4 mb-8 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:px-0"
+          >
             <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
               {stdlibModules.map((m) => (
                 <button
@@ -63,7 +87,10 @@ ${mod.functions
                   ref={(el) => {
                     moduleRefs.current[m.name] = el;
                   }}
-                  onClick={() => setActiveModule(m.name)}
+                  onClick={() => {
+                    setActiveModule(m.name);
+                    navigate(`#${m.name}`, { replace: true });
+                  }}
                   className={`shrink-0 whitespace-nowrap rounded-md px-4 py-2 font-mono text-sm font-medium transition-all ${
                     activeModule === m.name
                       ? "bg-nova-blue text-white"

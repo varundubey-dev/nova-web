@@ -11,7 +11,7 @@ type MessageHandler = (response: PlaygroundResponse) => void;
 export class PlaygroundSocket {
   private socket!: WebSocket;
 
-  private readonly url = `ws://${import.meta.env.VITE_API_URL_WEBSOCKET}/ws/playground`;
+  private readonly url = `${import.meta.env.VITE_API_URL_WEBSOCKET}`;
 
   private readonly onMessage: MessageHandler;
 

@@ -1,5 +1,5 @@
 export const STATS = [
-  { value: "12", label: "Releases", sub: "v0.1.0 → v1.0.0" },
+  { value: "13", label: "Releases", sub: "v0.1.0 → v1.1.0" },
   {
     value: "5",
     label: "Std Libraries",

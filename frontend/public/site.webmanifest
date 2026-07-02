@@ -1,0 +1,17 @@
+{
+  "name": "NOVA Programming Language",
+  "short_name": "NOVA",
+  "description": "A modern statically typed programming language designed for simplicity, readability, and learning.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B1220",
+  "theme_color": "#3B82F6",
+  "lang": "en",
+  "categories": [
+    "developer",
+    "education",
+    "productivity"
+  ]
+}

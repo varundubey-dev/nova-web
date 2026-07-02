@@ -33,8 +33,8 @@ export const examples: Example[] = [
     title: "Variables",
     description: "Declaring variables with static type annotations.",
     category: "Getting Started",
-    code: `name: S = "NOVA"\nversion: N = 1.0\nstable: B = true\nlines: U = 0 // U -> Any\n\n\nprint(name)\nprint(version)\nprint(stable)\nprint(lines)`,
-    output: `NOVA\n1.0\ntrue\n0`,
+    code: `name: S = "NOVA"\nversion: N = 1.1\nstable: B = true\nlines: U = 0 // U -> Any\n\n\nprint(name)\nprint(version)\nprint(stable)\nprint(lines)`,
+    output: `NOVA\n1.1\ntrue\n0`,
   },
   {
     id: "constants",

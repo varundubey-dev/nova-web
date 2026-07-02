@@ -131,8 +131,6 @@ export const SIDEBAR: SidebarCategory[] = [
     id: "reference",
     title: "Reference",
     children: [
-      { slug: "error-reference" },
-
       {
         slug: "examples",
         external: true,

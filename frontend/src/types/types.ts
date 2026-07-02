@@ -8,6 +8,7 @@ export interface FeatureCard {
 export interface InteractiveTab {
   id: string;
   label: string;
+  docSlug: string;
   code: string;
   description: string;
 }

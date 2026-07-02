@@ -56,7 +56,7 @@ const constantsPage: DocPage = {
 
       code: `VERSION:: S
 
-VERSION = "1.0"`,
+VERSION = "1"`,
     },
 
     {

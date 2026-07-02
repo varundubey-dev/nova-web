@@ -39,6 +39,15 @@ export default function Navbar() {
     setLangDropdownOpen(false);
   };
 
+  function handleLogoClick() {
+    if (location.pathname === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  }
+
   const isActive = (href: string) =>
     location.pathname === href || location.pathname.startsWith(`${href}/`);
 
@@ -59,7 +68,10 @@ export default function Navbar() {
       <nav className="max-w-300 mx-auto px-6 h-16 flex items-center justify-between">
         <NavLink
           to="/"
-          onClick={closeMenus}
+          onClick={() => {
+            closeMenus();
+            handleLogoClick();
+          }}
           className="font-mono text-xl transition-transform duration-250 hover:scale-110"
         >
           <span className="text-nova-blue font-black">NOVA</span>

@@ -11,6 +11,7 @@ import Syntax from "@pages/language/Syntax";
 import BuiltIns from "@pages/language/BuiltIns";
 import StandardLibrary from "@pages/language/StandardLibrary";
 import Releases from "@pages/Releases";
+import DocumentationPage from "@pages/Documentation";
 import About from "@pages/About";
 
 export default function App() {
@@ -27,6 +28,10 @@ export default function App() {
         <Route path="/language/syntax" element={<Syntax />} />
         <Route path="/language/builtins" element={<BuiltIns />} />
         <Route path="/language/stdlib" element={<StandardLibrary />} />
+        <Route path="/docs">
+          <Route index element={<DocumentationPage />} />
+          <Route path=":slug" element={<DocumentationPage />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
 
