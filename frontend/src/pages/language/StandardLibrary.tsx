@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { Play } from "lucide-react";
 
 import { stdlibModules } from "@data/stdLibModules";
+import { PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 
 import NovaCode from "@components/NovaCode";
 import CopyButton from "@components/CopyButton";
@@ -12,6 +13,7 @@ export default function StandardLibrary() {
   const defaultModule = location.hash.replace("#", "") || stdlibModules[0].name;
   const [activeModule, setActiveModule] = useState(defaultModule);
   const navigate = useNavigate();
+  const metadata = PAGE_METADATA.stdlib;
 
   const moduleRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const modulesContainerRef = useRef<HTMLDivElement>(null);
@@ -53,7 +55,16 @@ ${mod.functions
 
   return (
     <>
-      <title>Standard Library • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
 
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="mx-auto max-w-275 px-4 py-10 sm:px-6 sm:py-16">

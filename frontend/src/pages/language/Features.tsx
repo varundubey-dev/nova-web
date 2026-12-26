@@ -29,11 +29,25 @@ const ICON_MAP: Record<string, React.ElementType> = {
   TriangleAlert,
   Terminal,
 };
+import { PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
+
 
 export default function Features() {
+  const metadata = PAGE_METADATA.features;
+
   return (
     <>
-      <title>Features • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
+      
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="max-w-275 mx-auto px-6 py-16 flex justify-center flex-col items-center">
           <div className="flex flex-col justify-center items-center">

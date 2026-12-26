@@ -6,6 +6,8 @@ import ExampleSidebar from "@components/playground/ExampleSidebar";
 import OutputPanel from "@components/playground/OutputPanel";
 import NovaEditor from "@/editor/NovaEditor";
 
+import { PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
+
 import { run, type RunError } from "@api/run";
 import { examples, DEFAULT_CODE } from "@data/examples";
 
@@ -30,6 +32,8 @@ export default function Playground() {
   const currentExample = examples.find(
     (example) => example.id === selectedExample,
   );
+
+  const metadata = PAGE_METADATA.playground;
 
   const fileName = currentExample
     ? `${currentExample.title
@@ -154,7 +158,16 @@ export default function Playground() {
 
   return (
     <>
-      <title>Playground • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
 
       <main className="flex h-screen flex-col bg-nova-bg pt-16">
         <PlaygroundHeader

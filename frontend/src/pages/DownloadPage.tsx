@@ -9,11 +9,12 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { METADATA } from "@data/metadata";
+import { METADATA, PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 import { Link } from "react-router";
 
 export default function DownloadPage() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const metadata = PAGE_METADATA.download;
 
   const handleCopy = async (text: string, index: number) => {
     await navigator.clipboard.writeText(text);
@@ -33,7 +34,17 @@ export default function DownloadPage() {
 
   return (
     <>
-      <title>Download • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
+
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="max-w-225 mx-auto px-6 py-16">
           {/* Header */}

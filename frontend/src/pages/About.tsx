@@ -1,7 +1,7 @@
 import { Code2, Lightbulb, Target, BookOpen, ArrowRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-import { METADATA } from "@data/metadata";
+import { METADATA, PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 import {
   ABOUT_INTRO,
   WHY_NOVA,
@@ -13,9 +13,19 @@ import {
 } from "@data/about";
 
 export default function About() {
+  const metadata = PAGE_METADATA.about;
   return (
     <>
-      <title>About • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
 
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="mx-auto max-w-225 px-6 py-16">

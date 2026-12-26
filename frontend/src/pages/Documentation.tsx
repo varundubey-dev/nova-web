@@ -39,9 +39,35 @@ export default function DocumentationPage() {
     );
   }
 
+  console.log("Current slug:", currentSlug);
+console.log("Page title:", page.title);
+console.log("Page description:", page.description);
+
   return (
     <>
-      <title>Documentation • NOVA</title>
+    
+      <title>{`${page.title} | NOVA Documentation`}</title>
+
+      <meta name="description" content={page.description} />
+
+      <link
+        rel="canonical"
+        href={`https://nova.varundubey.dev/docs/${page.slug}`}
+      />
+
+      <meta
+        property="og:title"
+        content={`${page.title} | NOVA Documentation`}
+      />
+
+      <meta property="og:description" content={page.description} />
+
+      <meta
+        property="og:url"
+        content={`https://nova.varundubey.dev/docs/${page.slug}`}
+      />
+
+      <meta property="og:type" content="article" />
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="mx-auto flex max-w-[1700px]">
           <div

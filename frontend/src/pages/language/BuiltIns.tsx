@@ -1,11 +1,23 @@
-import { METADATA } from "@data/metadata";
+import { METADATA, PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 import NovaCode from "@components/NovaCode";
 import { BUILTIN_CATEGORIES } from "@data/language";
 
 export default function BuiltIns() {
+  const metadata = PAGE_METADATA.builtins;
+
   return (
     <>
-      <title>Built-ins • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
+      
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="mx-auto max-w-225 px-6 py-16">
           <div className="mb-12">

@@ -5,10 +5,12 @@ import NovaCode from "@components/NovaCode";
 import CopyButton from "@components/CopyButton";
 
 import { SYNTAX_SECTIONS, SYNTAX_TYPES } from "@data/language";
-import { METADATA } from "@data/metadata";
+import { METADATA, PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 
 export default function Syntax() {
   const [activeSection, setActiveSection] = useState("types");
+    const metadata = PAGE_METADATA.syntax;
+
 
   const sectionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -26,7 +28,17 @@ export default function Syntax() {
 
   return (
     <>
-      <title>Syntax • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
+
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="mx-auto max-w-275 px-4 py-10 sm:px-6 sm:py-16">
           <div className="mb-3 font-mono text-xs uppercase tracking-widest text-nova-blue">

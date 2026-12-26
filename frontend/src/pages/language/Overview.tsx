@@ -5,12 +5,23 @@ import NovaCode from "@components/NovaCode";
 import CopyButton from "@components/CopyButton";
 
 import { OVERVIEW_CODE, OVERVIEW_DATA, OVERVIEW_STATS } from "@data/language";
-import { METADATA } from "@data/metadata";
+import { METADATA, PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 
 export default function Overview() {
+  const metadata = PAGE_METADATA.overview;
+
   return (
     <>
-      <title>Overview • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="max-w-275 mx-auto px-6 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">

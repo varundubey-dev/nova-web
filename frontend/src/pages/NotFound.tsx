@@ -4,7 +4,7 @@ import { Home, BookOpen, Play, Terminal } from "lucide-react";
 export default function NotFound() {
   return (
     <>
-      <title>404 Not Found • NOVA</title>
+      <title>404 Not Found | NOVA</title>
       <section className="relative py-16 md:py-20 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">

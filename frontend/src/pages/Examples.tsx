@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { Play, Download, Copy, Check, Terminal } from "lucide-react";
 
 import { examples } from "@data/examples";
-import { METADATA } from "@data/metadata";
+import { METADATA, PAGE_METADATA, getCanonicalUrl } from "@data/metadata";
 
 import ExampleCard from "@components/examples/ExampleCard";
 import NovaCode from "@components/NovaCode";
@@ -18,6 +18,7 @@ export default function Examples() {
   const [copied, setCopied] = useState(false);
   const categoryRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const categoriesContainerRef = useRef<HTMLDivElement>(null);
+  const metadata = PAGE_METADATA.examples;
 
   const filtered = examples.filter(
     (example) => example.category === selectedCategory,
@@ -70,7 +71,17 @@ export default function Examples() {
   }, [selectedCategory]);
   return (
     <>
-      <title>Examples • NOVA</title>
+      <title>{metadata.title}</title>
+
+      <meta name="description" content={metadata.description} />
+
+      <link rel="canonical" href={getCanonicalUrl(metadata.path)} />
+
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={getCanonicalUrl(metadata.path)} />
+      <meta property="og:type" content="website" />
+      
       <div className="min-h-screen bg-nova-bg pt-14">
         <div className="mx-auto max-w-300 px-4 py-10 sm:px-6 sm:py-12">
           <div className="mb-10">
