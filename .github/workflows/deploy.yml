@@ -1,0 +1,140 @@
+
+name: Deploy NOVA to Atlas
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and Deploy NOVA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      # -------------------------
+      # FRONTEND BUILD
+      # -------------------------
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          VITE_API_URL: https://api.nova.varundubey.dev
+          VITE_API_URL_WEBSOCKET: wss://api.nova.varundubey.dev/ws/playground
+        run: npm run build
+
+      # -------------------------
+      # SSH CONFIGURATION
+      # -------------------------
+
+      - name: Configure SSH
+        env:
+          ATLAS_SSH_KEY: ${{ secrets.ATLAS_SSH_KEY }}
+          ATLAS_KNOWN_HOSTS: ${{ secrets.ATLAS_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$ATLAS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$ATLAS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # -------------------------
+      # FRONTEND DEPLOYMENT
+      # -------------------------
+
+      - name: Deploy frontend
+        env:
+          ATLAS_HOST: ${{ secrets.ATLAS_HOST }}
+          ATLAS_USER: ${{ secrets.ATLAS_USER }}
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/id_ed25519" \
+            frontend/dist/ \
+            "$ATLAS_USER@$ATLAS_HOST:/var/www/nova/"
+
+      # -------------------------
+      # BACKEND DEPLOYMENT
+      # -------------------------
+
+      - name: Deploy backend source
+        env:
+          ATLAS_HOST: ${{ secrets.ATLAS_HOST }}
+          ATLAS_USER: ${{ secrets.ATLAS_USER }}
+        run: |
+          rsync -az --delete \
+            --exclude='.venv/' \
+            --exclude='.env' \
+            --exclude='__pycache__/' \
+            --exclude='*.pyc' \
+            -e "ssh -i ~/.ssh/id_ed25519" \
+            backend/ \
+            "$ATLAS_USER@$ATLAS_HOST:/opt/apps/nova-web/backend/"
+                     
+      - name: Install backend dependencies and restart API
+        env:
+          ATLAS_HOST: ${{ secrets.ATLAS_HOST }}
+          ATLAS_USER: ${{ secrets.ATLAS_USER }}
+        run: |
+          ssh -T -i ~/.ssh/id_ed25519 \
+            "$ATLAS_USER@$ATLAS_HOST" 'bash -se' <<'EOF'
+
+          cd /opt/apps/nova-web/backend
+
+          echo "Installing backend dependencies..."
+          .venv/bin/python -m pip install -r requirements.txt
+
+          echo "Restarting NOVA API..."
+          sudo systemctl restart nova-api
+
+          echo "Waiting for NOVA API..."
+
+          healthy=0
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent \
+              http://127.0.0.1:8000/health; then
+              healthy=1
+              echo ""
+              break
+            fi
+
+            echo "Attempt $attempt/30: waiting..."
+            sleep 2
+          done
+
+          if [ "$healthy" -ne 1 ]; then
+            echo "API failed to become healthy."
+            sudo systemctl status nova-api --no-pager || true
+            sudo journalctl -u nova-api -n 40 --no-pager || true
+            exit 1
+          fi
+
+          echo "NOVA deployment successful!"
+
+          EOF
